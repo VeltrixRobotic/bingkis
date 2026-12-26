@@ -31,8 +31,7 @@
   }
   function renderPreview(){
     $("preview").className="connected-preview "+layout;
-    $("preview").innerHTML=pieces.map((p,i)=>`<button class="clicker-piece ${i===selected?'selected':''}" style="--base:${p.base};--letter:${p.letterColor}" data-piece="${i}" title="Customize ${p.letter}" aria-label="Customize letter ${p.letter}"><span class="piece-letter">${escapeHtml(p.letter)}</span></button>`).join("");
-    $("preview").querySelectorAll("[data-piece]").forEach(b=>b.addEventListener("click",()=>{selected=Number(b.dataset.piece);render();}));
+    $("preview").innerHTML=pieces.map(p=>`<div class="clicker-piece" style="--base:${p.base};--letter:${p.letterColor}" aria-hidden="true"><span class="piece-letter">${escapeHtml(p.letter)}</span></div>`).join("");
   }
   function swatch(color,chosen,disabled,kind,index){
     const label=colorName(color);
