@@ -1,1 +1,1 @@
-
+document.querySelectorAll('.menu-toggle').forEach(btn=>btn.addEventListener('click',()=>document.querySelector('nav').classList.toggle('open')));document.querySelectorAll('#year').forEach(el=>el.textContent=new Date().getFullYear());
