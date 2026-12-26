@@ -1,11 +1,11 @@
 (() => {
   const basePalette = [
     {name:"Hot Pink",hex:"#F04478"},{name:"Neon Lime",hex:"#D5F05A"},{name:"Yellow",hex:"#F5C842"},
-    {name:"Peach",hex:"#F5B47D"},{name:"Black",hex:"#242323"},{name:"Mint Green",hex:"#71C6A8"},{name:"Baby Pink",hex:"#F6A7C8"}
+    {name:"Peach",hex:"#F5B47D"},{name:"Navy Blue",hex:"#142B50"},{name:"Mint Green",hex:"#71C6A8"},{name:"Baby Pink",hex:"#F6A7C8"}
   ];
   const letterPalette = [
     {name:"Lime Green",hex:"#D5F05A"},{name:"Hot Pink",hex:"#F04478"},{name:"Yellow",hex:"#F5C842"},
-    {name:"Mint",hex:"#B7E7E2"},{name:"Blue",hex:"#276C9E"},{name:"Black",hex:"#242323"},
+    {name:"Mint",hex:"#B7E7E2"},{name:"Blue",hex:"#276C9E"},{name:"Navy Blue",hex:"#142B50"},
     {name:"Purple",hex:"#9A69B6"},{name:"Pink",hex:"#F6A7C8"},{name:"Peach",hex:"#F5B47D"},
     {name:"Red Pink",hex:"#E83E67"},{name:"Cream",hex:"#F7F5EC"},{name:"Light Brown",hex:"#B58A50"},{name:"Teal",hex:"#71C6A8"}
   ];
@@ -60,19 +60,18 @@
   function renderSummary(){
     const name=pieces.map(p=>p.letter).join("");
     const detail=pieces.map((p,i)=>`${i+1}. ${p.letter} — clicker base: ${colorName(p.outer)}, letter base: ${colorName(p.plate)}, letter: ${colorName(p.letterColor)}`).join("<br>");
-    $("summary").innerHTML=`<strong>Design summary</strong><br>Name: ${escapeHtml(name||"—")} · Pieces: ${pieces.length} · Quantity: ${$("quantity").value}<br>Arrangement: ${layout==="vertical"?"Vertical":"Horizontal"}<br>${detail||"Enter a name to begin."}`;
+    $("summary").innerHTML=`<strong>Design summary</strong><br>Name: ${escapeHtml(name||"—")} · Pieces: ${pieces.length}<br>Arrangement: ${layout==="vertical"?"Vertical":"Horizontal"}<br>${detail||"Enter a name to begin."}`;
   }
   function render(){renderPreview();renderSettings();renderSummary();$("vertical").classList.toggle("active",layout==="vertical");$("horizontal").classList.toggle("active",layout==="horizontal");}
   $("name").addEventListener("input",makePieces);
   $("vertical").addEventListener("click",()=>{layout="vertical";render();});
   $("horizontal").addEventListener("click",()=>{layout="horizontal";render();});
-  $("quantity").addEventListener("change",renderSummary);
   $("randomize").addEventListener("click",()=>{pieces=pieces.map(p=>{const pair=randomValidPair();return {...p,outer:pick(basePalette),...pair};});render();});
   $("order").addEventListener("click",()=>{
     if(!pieces.length){alert("Please enter a name first.");return;}
     const name=pieces.map(p=>p.letter).join("");
     const design=pieces.map((p,i)=>`${i+1}. ${p.letter}: clicker base ${colorName(p.outer)}, letter base ${colorName(p.plate)}, letter ${colorName(p.letterColor)}`).join("\n");
-    const message=`Hi Bingkis! I'd like to order a custom 3D letter clicker.\nName: ${name}\nArrangement: ${layout}\nQuantity: ${$("quantity").value}\nColour design:\n${design}`;
+    const message=`Hi Bingkis! I'd like to order a custom 3D letter clicker.\nName: ${name}\nArrangement: ${layout}\nColour design:\n${design}`;
     window.open("https://wa.me/601110081999?text="+encodeURIComponent(message),"_blank");
   });
   makePieces();

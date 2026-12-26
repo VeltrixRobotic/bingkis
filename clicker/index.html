@@ -23,7 +23,7 @@
     .piece-letter{font-weight:950;font-size:40px;line-height:1;color:var(--letter);text-shadow:0 1px 0 #ffffff40;position:relative;z-index:1}
     .preview-caption{font-size:12px;text-align:center;margin-top:14px;color:#887e76}
     .form-label{display:block;font-size:13px;font-weight:800;margin:18px 0 8px}
-    .name-input,.quantity-select{width:100%;padding:14px 15px;border:1px solid #e5ddd4;border-radius:13px;font:inherit;background:#fff;box-sizing:border-box}
+    .name-input{width:100%;padding:14px 15px;border:1px solid #e5ddd4;border-radius:13px;font:inherit;background:#fff;box-sizing:border-box}
     .arrangement{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .arrangement button,.random-btn,.order-btn{border:1px solid #e5ddd4;background:#fff;border-radius:13px;padding:13px;font-weight:800;cursor:pointer}
     .arrangement button.active{background:#f8eaf1;border-color:#ce9ab7;color:#6e3b59}
@@ -67,10 +67,6 @@
           <button id="vertical" class="active" type="button">↕ Vertical</button>
           <button id="horizontal" type="button">↔ Horizontal</button>
         </div>
-        <label class="form-label" for="quantity">Quantity</label>
-        <select id="quantity" class="quantity-select">
-          <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
-        </select>
         <button id="randomize" class="random-btn" type="button">🎲 Randomize all colours</button>
         <p class="muted" style="font-size:12px;margin:12px 0 0">Choose each piece’s clicker base, letter base and letter colour independently below.</p>
         <div id="settings" class="pieces-list"></div>
