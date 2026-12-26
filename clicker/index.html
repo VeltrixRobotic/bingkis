@@ -1,45 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bingkis | Custom 3D Clicker</title>
 <style>
-:root{--ink:#25241f;--cream:#fffaf0;--pink:#f8e9ef;--line:#e9dfd2;--muted:#77736b;--accent:#e9a9c2}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:1200px;margin:auto;padding:32px 20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-weight:900;letter-spacing:2px;font-size:24px}.tag{font-size:12px;color:var(--muted);letter-spacing:1px}
-.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 8px 30px #33250b08}
-.eyebrow{font-size:12px;letter-spacing:1.4px;color:var(--muted);font-weight:700}.title{font-size:clamp(30px,4vw,48px);line-height:1.05;margin:12px 0}.desc{color:var(--muted);line-height:1.6}
-.preview-stage{margin-top:22px;min-height:350px;border-radius:22px;background:linear-gradient(135deg,#f8efe4,#fff6f8);display:flex;align-items:center;justify-content:center;padding:30px;overflow:auto}
-.finished{display:flex;align-items:center;gap:0;filter:drop-shadow(0 9px 8px #0002);transition:.2s}.finished.vertical{flex-direction:column}.piece{width:86px;height:86px;flex:0 0 86px;background:#262626;border-radius:19px;padding:7px;position:relative;border:3px solid #171717;box-shadow:inset 0 -4px 0 #0002}
-.face{height:100%;width:100%;border-radius:12px;border:2px solid #ffffff66;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;line-height:1;text-shadow:0 1px 0 #fff3}
-.join{width:12px;height:12px;background:#262626;flex:0 0 12px;margin:0 -1px}.vertical .join{width:12px;height:12px;margin:-1px 0}
-.note{margin-top:14px;background:#fff7fa;padding:13px 15px;border-radius:14px;color:#66545d;font-size:13px}
-label{display:block;font-size:13px;font-weight:750;margin:18px 0 8px}input,select{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff;font:inherit;font-size:16px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--line);padding:12px;border-radius:12px;background:#fff;font-weight:700;cursor:pointer}.choice.active{background:var(--pink);border-color:#d18ca9}
-.letter-settings{display:grid;gap:12px;margin-top:14px}.letter-box{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}.letter-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:800}.mini{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #222}
-.color-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.color-label{font-size:12px;color:var(--muted);width:78px}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #ddd;cursor:pointer;position:relative}.swatch.selected{outline:2px solid #222;outline-offset:2px}.qtyrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.order{display:block;margin-top:20px;width:100%;padding:16px;border:0;border-radius:14px;background:#29271f;color:white;font-weight:800;font-size:16px;cursor:pointer}.foot{font-size:12px;color:var(--muted);margin-top:10px}
-@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding:18px 12px}.panel{padding:20px}.preview-stage{min-height:260px}.piece{width:65px;height:65px;flex-basis:65px;border-radius:15px;padding:5px}.face{font-size:34px}.join{width:9px;flex-basis:9px;height:9px}.vertical .join{width:9px;height:9px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="top"><div class="brand">BINGKIS<span style="color:#d58eaa">.</span></div><div class="tag">PERSONALISED 3D PRINTED CLICKER</div></header>
-<main class="layout">
-<section class="panel">
-<div class="eyebrow">LIVE 2D PREVIEW</div><h1 class="title">Your name.<br>Your colours.</h1><p class="desc">Preview your finished connected clicker. Customise every base and letter colour.</p>
-<div class="preview-stage"><div id="preview" class="finished vertical"></div></div>
-<div class="note">Preview shows the complete connected clicker. Printed texture and small details may vary slightly.</div>
-</section>
-<section class="panel">
-<div class="eyebrow">MAKE IT YOURS</div><h2 class="title" style="font-size:34px">Customize your clicker</h2>
-<label for="name">Name / letters</label><input id="name" maxlength="12" value="FAHMI" placeholder="Enter your name" autocomplete="off">
-<label>Arrangement</label><div class="two"><button class="choice active" id="vertical">↕ Vertical</button><button class="choice" id="horizontal">↔ Horizontal</button></div>
-<div class="qtyrow"><div><label for="qty">Quantity</label><select id="qty"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div><div><label>Pieces</label><input id="count" value="5 letters" readonly></div></div>
-<div id="settings" class="letter-settings"></div>
-<button id="order" class="order">Order on WhatsApp</button><div class="foot">Tap a colour swatch to customise each individual piece.</div>
-</section>
-</main>
-</div>
-<script src="order.js"></script>
-</body></html>
+*{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#25241f;font-family:system-ui,Arial,sans-serif}.wrap{max-width:1200px;margin:auto;padding:28px 18px}.top{font-size:24px;font-weight:900;letter-spacing:2px;margin-bottom:22px}.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}.panel{background:#fff;border:1px solid #e9dfd2;border-radius:22px;padding:25px;min-width:0}.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.3px;color:#777}.title{font-size:clamp(30px,4vw,48px);line-height:1.05;margin:12px 0}.desc{color:#777;line-height:1.6}.stage{margin-top:22px;min-height:350px;background:linear-gradient(135deg,#f8efe4,#fff3f7);border-radius:20px;display:flex;align-items:center;justify-content:center;padding:25px;overflow:auto}.clicker{display:flex;align-items:center;filter:drop-shadow(0 8px 6px #0002)}.clicker.vertical{flex-direction:column}.key{width:76px;height:76px;flex:0 0 76px;padding:6px;border-radius:18px;border:3px solid #222;background:#292929;box-shadow:inset 0 -4px #0002}.keyface{width:100%;height:100%;border-radius:11px;border:2px solid #ffffff66;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900}.connector{width:10px;height:10px;background:#292929}.vertical .connector{width:10px;height:10px}.note{font-size:13px;color:#65555d;background:#fff6fa;border-radius:12px;padding:12px;margin-top:12px}label{display:block;font-size:13px;font-weight:750;margin:17px 0 8px}input,select{width:100%;padding:13px;border:1px solid #e9dfd2;border-radius:12px;font:inherit;background:white}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.layoutbtn{padding:12px;border:1px solid #e9dfd2;background:white;border-radius:12px;font-weight:750;cursor:pointer}.layoutbtn.active{background:#f8e9ef;border-color:#d18ca9}.qtyrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.settings{display:grid;gap:12px;margin-top:15px}.letterbox{border:1px solid #e9dfd2;border-radius:14px;padding:13px}.letterhead{display:flex;align-items:center;gap:10px;font-weight:800;margin-bottom:10px}.mini{width:32px;height:32px;border-radius:8px;border:2px solid #222;display:flex;align-items:center;justify-content:center;font-weight:900}.colors{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}.colorlabel{font-size:12px;color:#777;width:78px}.swatch{width:27px;height:27px;border:2px solid #ddd;border-radius:50%;cursor:pointer}.swatch.selected{outline:2px solid #222;outline-offset:2}.order{width:100%;padding:16px;border:0;border-radius:13px;background:#29271f;color:#fff;font-weight:800;font-size:16px;margin-top:20px;cursor:pointer}.foot{font-size:12px;color:#777;margin-top:10px}@media(max-width:800px){.layout{grid-template-columns:1fr}.stage{min-height:260px}.key{width:62px;height:62px;flex-basis:62px;border-radius:15px}.keyface{font-size:32px}.connector{width:8px;height:8px}.wrap{padding:16px 12px}.panel{padding:19px}}
+</style></head><body><div class="wrap"><header class="top">BINGKIS<span style="color:#d58eaa">.</span></header><main class="layout">
+<section class="panel"><div class="eyebrow">LIVE 2D PREVIEW</div><h1 class="title">Your name.<br>Your colours.</h1><p class="desc">See your complete connected clicker and customise each base and letter colour.</p><div class="stage"><div id="preview" class="clicker vertical"></div></div><div class="note">This is a visual preview of the connected clicker. Final printed texture may vary slightly.</div></section>
+<section class="panel"><div class="eyebrow">MAKE IT YOURS</div><h2 class="title" style="font-size:34px">Customize your clicker</h2><label for="name">Name / letters</label><input id="name" value="FAHMI" maxlength="12" autocomplete="off"><label>Arrangement</label><div class="two"><button type="button" id="vbtn" class="layoutbtn active">↕ Vertical</button><button type="button" id="hbtn" class="layoutbtn">↔ Horizontal</button></div><div class="qtyrow"><div><label for="qty">Quantity</label><select id="qty"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div><div><label>Pieces</label><input id="count" readonly value="5 letters"></div></div><div id="settings" class="settings"></div><button id="order" class="order">Order on WhatsApp</button><div class="foot">Tap any colour to customise each letter piece.</div></section></main></div><script src="./order.js"></script></body></html>
