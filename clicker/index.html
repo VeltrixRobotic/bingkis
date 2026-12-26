@@ -2,48 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bingkis | 3D Clicker Customizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bingkis | Custom 3D Clicker</title>
 <style>
-:root{--ink:#29251f;--muted:#77716a;--cream:#fffaf2;--pink:#f8d9e5;--green:#b7ed38;--line:#e9dfd2}
+:root{--ink:#25241f;--cream:#fffaf0;--pink:#f8e9ef;--line:#e9dfd2;--muted:#77736b;--accent:#e9a9c2}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-header{padding:20px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
-.brand{font-weight:900;letter-spacing:.12em}.brand span{color:#e85a91}.tag{font-size:12px;color:var(--muted)}
-main{max-width:1150px;margin:30px auto;padding:0 18px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
-.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 35px #5b3e1b0a}
-h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:5px 0 10px}p{color:var(--muted);line-height:1.55}
-.previewTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:12px;background:#f7e9ef;padding:7px 12px;border-radius:30px}
-#stage{height:420px;background:radial-gradient(ellipse at center,#fff 0,#fff8f3 65%,#f5eee5 100%);border-radius:18px;overflow:hidden;position:relative}
-.controlsHint{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
-label{font-size:13px;font-weight:700;display:block;margin:16px 0 8px}input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:10px}.layout button{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}.layout button.active{border-color:#e85a91;background:#fff1f6}
-#letterControls{display:grid;gap:12px;margin-top:14px}.letterRow{padding:13px;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:45px 1fr 1fr;gap:10px;align-items:center}.letterBadge{width:42px;height:42px;background:#29251f;color:white;border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:900}
-.letterRow label{margin:0 0 5px;font-size:11px;color:var(--muted)}.letterRow select{padding:8px;font-size:12px}
-button.primary{width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;background:#29251f;color:white;font-weight:800;font-size:15px;cursor:pointer}
-.summary{background:#fff6fa;padding:14px;border-radius:14px;margin-top:14px;font-size:13px;white-space:pre-wrap}
-@media(max-width:800px){main{grid-template-columns:1fr;margin:18px auto}.panel{padding:17px}#stage{height:350px}}
+.wrap{max-width:1200px;margin:auto;padding:32px 20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{font-weight:900;letter-spacing:2px;font-size:24px}.tag{font-size:12px;color:var(--muted);letter-spacing:1px}
+.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:24px}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 8px 30px #33250b08}
+.eyebrow{font-size:12px;letter-spacing:1.4px;color:var(--muted);font-weight:700}.title{font-size:clamp(30px,4vw,48px);line-height:1.05;margin:12px 0}.desc{color:var(--muted);line-height:1.6}
+.preview-stage{margin-top:22px;min-height:350px;border-radius:22px;background:linear-gradient(135deg,#f8efe4,#fff6f8);display:flex;align-items:center;justify-content:center;padding:30px;overflow:auto}
+.finished{display:flex;align-items:center;gap:0;filter:drop-shadow(0 9px 8px #0002);transition:.2s}.finished.vertical{flex-direction:column}.piece{width:86px;height:86px;flex:0 0 86px;background:#262626;border-radius:19px;padding:7px;position:relative;border:3px solid #171717;box-shadow:inset 0 -4px 0 #0002}
+.face{height:100%;width:100%;border-radius:12px;border:2px solid #ffffff66;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900;line-height:1;text-shadow:0 1px 0 #fff3}
+.join{width:12px;height:12px;background:#262626;flex:0 0 12px;margin:0 -1px}.vertical .join{width:12px;height:12px;margin:-1px 0}
+.note{margin-top:14px;background:#fff7fa;padding:13px 15px;border-radius:14px;color:#66545d;font-size:13px}
+label{display:block;font-size:13px;font-weight:750;margin:18px 0 8px}input,select{width:100%;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff;font:inherit;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid var(--line);padding:12px;border-radius:12px;background:#fff;font-weight:700;cursor:pointer}.choice.active{background:var(--pink);border-color:#d18ca9}
+.letter-settings{display:grid;gap:12px;margin-top:14px}.letter-box{border:1px solid var(--line);border-radius:15px;padding:14px;background:#fff}.letter-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:800}.mini{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:900;border:2px solid #222}
+.color-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.color-label{font-size:12px;color:var(--muted);width:78px}.swatch{width:28px;height:28px;border-radius:50%;border:2px solid #ddd;cursor:pointer;position:relative}.swatch.selected{outline:2px solid #222;outline-offset:2px}.qtyrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.order{display:block;margin-top:20px;width:100%;padding:16px;border:0;border-radius:14px;background:#29271f;color:white;font-weight:800;font-size:16px;cursor:pointer}.foot{font-size:12px;color:var(--muted);margin-top:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.wrap{padding:18px 12px}.panel{padding:20px}.preview-stage{min-height:260px}.piece{width:65px;height:65px;flex-basis:65px;border-radius:15px;padding:5px}.face{font-size:34px}.join{width:9px;flex-basis:9px;height:9px}.vertical .join{width:9px;height:9px}}
 </style>
 </head>
 <body>
-<header><div class="brand">b<span>.</span>BINGKIS</div><div class="tag">Little things, made meaningful.</div></header>
-<main>
+<div class="wrap">
+<header class="top"><div class="brand">BINGKIS<span style="color:#d58eaa">.</span></div><div class="tag">PERSONALISED 3D PRINTED CLICKER</div></header>
+<main class="layout">
 <section class="panel">
-<div class="previewTop"><div><div class="tag">LIVE 3D PREVIEW</div><h1>Your name.<br>Your colours.</h1></div><span class="pill">Drag to rotate · Scroll to zoom</span></div>
-<p>See your custom letter clicker in 3D. Choose a layout and colour each piece individually.</p>
-<div id="stage"></div><div class="controlsHint">3D product-style preview • colours and layout update live</div>
+<div class="eyebrow">LIVE 2D PREVIEW</div><h1 class="title">Your name.<br>Your colours.</h1><p class="desc">Preview your finished connected clicker. Customise every base and letter colour.</p>
+<div class="preview-stage"><div id="preview" class="finished vertical"></div></div>
+<div class="note">Preview shows the complete connected clicker. Printed texture and small details may vary slightly.</div>
 </section>
 <section class="panel">
-<div class="tag">MAKE IT YOURS</div><h1>Customize your clicker</h1>
-<label for="name">Name / letters</label><input id="name" maxlength="10" value="PAMI" autocomplete="off" placeholder="Enter up to 10 letters">
-<label>Arrangement</label><div class="layout"><button id="vertical" class="active">↕ Vertical</button><button id="horizontal">↔ Horizontal</button></div>
-<div id="letterControls"></div>
-<label for="quantity">Quantity</label><select id="quantity"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select>
-<div class="summary" id="summary">Your design will appear here.</div>
-<button class="primary" id="order">Order on WhatsApp</button>
-<p class="tag">Preview is a visual guide. Final printed details may vary slightly.</p>
+<div class="eyebrow">MAKE IT YOURS</div><h2 class="title" style="font-size:34px">Customize your clicker</h2>
+<label for="name">Name / letters</label><input id="name" maxlength="12" value="FAHMI" placeholder="Enter your name" autocomplete="off">
+<label>Arrangement</label><div class="two"><button class="choice active" id="vertical">↕ Vertical</button><button class="choice" id="horizontal">↔ Horizontal</button></div>
+<div class="qtyrow"><div><label for="qty">Quantity</label><select id="qty"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select></div><div><label>Pieces</label><input id="count" value="5 letters" readonly></div></div>
+<div id="settings" class="letter-settings"></div>
+<button id="order" class="order">Order on WhatsApp</button><div class="foot">Tap a colour swatch to customise each individual piece.</div>
 </section>
 </main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+</div>
 <script src="order.js"></script>
 </body></html>
