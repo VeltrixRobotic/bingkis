@@ -42,10 +42,10 @@
   function colorGroup(title,prop,kind,p,i,colors){return `<div class="color-group"><div class="color-title">${title}</div><div class="swatches">${colors.map(c=>swatch(c.hex,c.hex===p[prop],kind,i)).join("")}</div></div>`;}
   function renderSettings(){
     $("settings").innerHTML=pieces.map((p,i)=>{
-      const allowedLetters=validLettersForPlate(p.plate), allowedPlates=validPlatesForLetter(p.letterColor);
+      const allowedLetters=validLettersForPlate(p.plate);
       return `<article class="piece-settings"><div class="piece-head"><div class="piece-mini" style="--base:${p.outer};--plate:${p.plate};--letter:${p.letterColor}"><span class="mini-plate">${escapeHtml(p.letter)}</span></div><div><strong>Piece ${i+1} · ${escapeHtml(p.letter)}</strong><small>Choose the 3 colours independently, using valid combinations</small></div></div>
       ${colorGroup("CLICKER BASE COLOUR","outer","outer",p,i,basePalette)}
-      <div class="color-group"><div class="color-title">LETTER BASE COLOUR · compatible options only</div><div class="swatches">${letterPalette.map(c=>swatch(c.hex,c.hex===p.plate,"plate",i,!allowedLetters.includes(c.hex))).join("")}</div></div>
+      <div class="color-group"><div class="color-title">LETTER BASE COLOUR · all colours available</div><div class="swatches">${letterPalette.map(c=>swatch(c.hex,c.hex===p.plate,"plate",i)).join("")}</div></div>
       <div class="color-group"><div class="color-title">LETTER COLOUR · compatible options only</div><div class="swatches">${letterPalette.map(c=>swatch(c.hex,c.hex===p.letterColor,"letterColor",i,!validPairs.some(pair=>pair[0]===p.plate&&pair[1]===c.hex))).join("")}</div></div>
       </article>`;
     }).join("");
