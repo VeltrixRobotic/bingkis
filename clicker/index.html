@@ -1,13 +1,49 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Choose your Bingkis custom clicker colour and order."><title>Custom Clicker | Bingkis</title><link rel="stylesheet" href="../assets/style.css"></head><body class="clicker-page">
-<header class="site-header"><a class="brand" href="../home/"><span class="brand-mark">b</span><span>BINGKIS<span class="dot">.</span></span></a><nav><a href="../home/#about">About</a><a href="../home/#products">Products</a><a class="nav-cta" href="./">Custom Clicker <span>↗</span></a></nav><button class="menu-toggle" aria-label="Toggle menu">☰</button></header>
-<main><section class="clicker-hero"><p class="eyebrow"><span class="eyebrow-dot"></span> BINGKIS CUSTOM COLLECTION</p><h1>Your clicker.<br><em>Your colour.</em></h1><p>Choose your favourite available colour and send us your order. A little custom touch, made just for you.</p></section>
-<section class="order-layout"><div class="preview-panel"><div class="preview-label">YOUR COLOUR PREVIEW <span>● LIVE</span></div><div class="clicker-preview" id="clickerPreview"><div class="preview-ring"></div><div class="preview-logo">b<span>✳</span></div></div><div class="preview-caption">Illustrative colour preview</div></div>
-<form class="order-panel" id="orderForm"><div class="form-step">01 <span>CHOOSE YOUR COLOUR</span></div><h2>Pick a shade.</h2><p class="muted">Select from colours currently available.</p><div class="colour-grid" id="colourGrid">
-<button type="button" class="colour-option selected" data-colour="#f4a8bd" data-name="Pink"><span style="--swatch:#f4a8bd"></span><b>Pink</b></button>
-<button type="button" class="colour-option" data-colour="#b9d8b0" data-name="Sage Green"><span style="--swatch:#b9d8b0"></span><b>Sage Green</b></button>
-<button type="button" class="colour-option" data-colour="#f6d66d" data-name="Yellow"><span style="--swatch:#f6d66d"></span><b>Yellow</b></button>
-<button type="button" class="colour-option" data-colour="#a9c8ef" data-name="Baby Blue"><span style="--swatch:#a9c8ef"></span><b>Baby Blue</b></button>
-<button type="button" class="colour-option" data-colour="#c8b2e5" data-name="Lilac"><span style="--swatch:#c8b2e5"></span><b>Lilac</b></button>
-<button type="button" class="colour-option" data-colour="#f2eee5" data-name="Cream"><span style="--swatch:#f2eee5"></span><b>Cream</b></button></div>
-<div class="form-step second-step">02 <span>ORDER DETAILS</span></div><label for="customerName">Your name</label><input id="customerName" required placeholder="Name for your order"><label for="quantity">Quantity</label><div class="quantity-control"><button type="button" id="minus">−</button><input id="quantity" type="number" min="1" max="99" value="1" required><button type="button" id="plus">+</button></div><label for="notes">Extra notes <small>(optional)</small></label><textarea id="notes" rows="3" placeholder="Any request or custom detail?"></textarea><button class="button button-dark order-button" type="submit">Order via WhatsApp <span>↗</span></button><p class="form-footnote">Your order will open in WhatsApp for confirmation. Availability and price will be confirmed by Bingkis.</p></form></section></main>
-<footer><a class="brand" href="../home/"><span class="brand-mark">b</span><span>BINGKIS<span class="dot">.</span></span></a><p>Little things, made special.</p><div class="footer-links"><a href="../home/">Home</a><a href="../home/#products">Products</a></div><small>© <span id="year"></span> Bingkis. Made with care.</small></footer><script src="../assets/main.js"></script><script src="order.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingkis | 3D Clicker Customizer</title>
+<style>
+:root{--ink:#29251f;--muted:#77716a;--cream:#fffaf2;--pink:#f8d9e5;--green:#b7ed38;--line:#e9dfd2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.12em}.brand span{color:#e85a91}.tag{font-size:12px;color:var(--muted)}
+main{max-width:1150px;margin:30px auto;padding:0 18px;display:grid;grid-template-columns:1.15fr .85fr;gap:24px}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 12px 35px #5b3e1b0a}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.1;margin:5px 0 10px}p{color:var(--muted);line-height:1.55}
+.previewTop{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:12px;background:#f7e9ef;padding:7px 12px;border-radius:30px}
+#stage{height:420px;background:radial-gradient(ellipse at center,#fff 0,#fff8f3 65%,#f5eee5 100%);border-radius:18px;overflow:hidden;position:relative}
+.controlsHint{font-size:12px;color:var(--muted);text-align:center;margin:10px 0 0}
+label{font-size:13px;font-weight:700;display:block;margin:16px 0 8px}input,select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:10px}.layout button{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer}.layout button.active{border-color:#e85a91;background:#fff1f6}
+#letterControls{display:grid;gap:12px;margin-top:14px}.letterRow{padding:13px;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:45px 1fr 1fr;gap:10px;align-items:center}.letterBadge{width:42px;height:42px;background:#29251f;color:white;border-radius:10px;display:grid;place-items:center;font-size:22px;font-weight:900}
+.letterRow label{margin:0 0 5px;font-size:11px;color:var(--muted)}.letterRow select{padding:8px;font-size:12px}
+button.primary{width:100%;margin-top:18px;padding:15px;border:0;border-radius:14px;background:#29251f;color:white;font-weight:800;font-size:15px;cursor:pointer}
+.summary{background:#fff6fa;padding:14px;border-radius:14px;margin-top:14px;font-size:13px;white-space:pre-wrap}
+@media(max-width:800px){main{grid-template-columns:1fr;margin:18px auto}.panel{padding:17px}#stage{height:350px}}
+</style>
+</head>
+<body>
+<header><div class="brand">b<span>.</span>BINGKIS</div><div class="tag">Little things, made meaningful.</div></header>
+<main>
+<section class="panel">
+<div class="previewTop"><div><div class="tag">LIVE 3D PREVIEW</div><h1>Your name.<br>Your colours.</h1></div><span class="pill">Drag to rotate · Scroll to zoom</span></div>
+<p>See your custom letter clicker in 3D. Choose a layout and colour each piece individually.</p>
+<div id="stage"></div><div class="controlsHint">3D product-style preview • colours and layout update live</div>
+</section>
+<section class="panel">
+<div class="tag">MAKE IT YOURS</div><h1>Customize your clicker</h1>
+<label for="name">Name / letters</label><input id="name" maxlength="10" value="PAMI" autocomplete="off" placeholder="Enter up to 10 letters">
+<label>Arrangement</label><div class="layout"><button id="vertical" class="active">↕ Vertical</button><button id="horizontal">↔ Horizontal</button></div>
+<div id="letterControls"></div>
+<label for="quantity">Quantity</label><select id="quantity"><option>1</option><option>2</option><option>3</option><option>5</option><option>10</option></select>
+<div class="summary" id="summary">Your design will appear here.</div>
+<button class="primary" id="order">Order on WhatsApp</button>
+<p class="tag">Preview is a visual guide. Final printed details may vary slightly.</p>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js/controls/OrbitControls.js"></script>
+<script src="order.js"></script>
+</body></html>
